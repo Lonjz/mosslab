@@ -5,6 +5,7 @@ let package = Package(
   name: "mosslab",
   platforms: [.macOS(.v14)],
   targets: [
-    .target(name: "MosslabCore")
+    .target(name: "MosslabCore"),
+    .testTarget(name: "MosslabCoreTests", dependencies: ["MosslabCore"]),
   ]
 )
