@@ -79,8 +79,7 @@ struct ScanPrinter {
     }
 
     let total = result.strong.reduce(result.appSize) { $0 + $1.size }
-    let count = result.strong.count + 1
-    print("\n\(count) \(count == 1 ? "item" : "items"), \(format(total))")
+    print("\n\(countText(result.strong.count + 1)), \(format(total))")
 
     if !result.blockedLocations.isEmpty {
       let blocked = result.blockedLocations.count
@@ -105,15 +104,5 @@ struct ScanPrinter {
     let padding = String(repeating: " ", count: max(0, 10 - label.count))
     print("\(padding)\(label)  \(shorten(url))")
     print("            \(note)")
-  }
-
-  private func format(_ size: DiskSize) -> String {
-    if size.bytes == 0 { return size.isComplete ? "0 kB" : "unknown" }
-    let text = size.bytes.formatted(.byteCount(style: .file))
-    return size.isComplete ? text : "\(text)+"
-  }
-
-  private func shorten(_ url: URL) -> String {
-    NSString(string: url.path).abbreviatingWithTildeInPath
   }
 }

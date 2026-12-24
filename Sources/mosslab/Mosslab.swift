@@ -5,8 +5,8 @@ import MosslabCore
 @main
 struct Mosslab: ParsableCommand {
   static let configuration = CommandConfiguration(
-    abstract: "Find everything an app leaves behind on your Mac.",
-    subcommands: [ListCommand.self, ScanCommand.self]
+    abstract: "Uninstall Mac apps along with the files they leave behind.",
+    subcommands: [ListCommand.self, ScanCommand.self, RemoveCommand.self]
   )
 }
 
