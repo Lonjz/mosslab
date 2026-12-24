@@ -37,7 +37,7 @@ struct RemoveCommand: ParsableCommand {
   private func confirm(_ selected: [Leftover], in scan: ScanResult) -> Bool {
     let size = selected.reduce(scan.appSize) { $0 + $1.size }
     let count = countText(selected.count + 1)
-    print("\nMove \(count) (\(format(size))) to the Trash? [y/N] ", terminator: "")
+    print("\nMove \(count) (\(size.text)) to the Trash? [y/N] ", terminator: "")
     fflush(stdout)
     return ["y", "yes"].contains(readLine()?.lowercased())
   }
@@ -46,14 +46,14 @@ struct RemoveCommand: ParsableCommand {
     print("\nMoved \(countText(report.removed.count)) to the Trash.")
     if !report.failed.isEmpty {
       print("\nCould not remove:")
-      for failure in report.failed { print("  \(shorten(failure.url))\n    \(failure.message)") }
+      for failure in report.failed { print("  \(failure.url.shortPath)\n    \(failure.message)") }
     }
     if !report.untouched.isEmpty {
       print("\nThe app is still there, so its other files were left alone.")
     }
     if !report.leftBehind.isEmpty {
       print("\nThese appeared after the scan. Check them yourself:")
-      for url in report.leftBehind { print("  \(shorten(url))") }
+      for url in report.leftBehind { print("  \(url.shortPath)") }
     }
     if report.removed.contains(where: { $0.path.hasPrefix("/Library/LaunchDaemons/") }) {
       print("\nA background service may keep running until you restart your Mac.")

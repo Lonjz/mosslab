@@ -4,6 +4,8 @@ public struct DiskSize: Sendable, Hashable {
   public let bytes: Int64
   public let isComplete: Bool
 
+  public static let zero = DiskSize(bytes: 0, isComplete: true)
+
   public static func + (left: DiskSize, right: DiskSize) -> DiskSize {
     DiskSize(bytes: left.bytes + right.bytes, isComplete: left.isComplete && right.isComplete)
   }

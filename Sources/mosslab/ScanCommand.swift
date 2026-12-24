@@ -79,30 +79,25 @@ struct ScanPrinter {
     }
 
     let total = result.strong.reduce(result.appSize) { $0 + $1.size }
-    print("\n\(countText(result.strong.count + 1)), \(format(total))")
+    print("\n\(countText(result.strong.count + 1)), \(total.text)")
 
     if !result.blockedLocations.isEmpty {
-      let blocked = result.blockedLocations.count
-      let folders = blocked == 1 ? "folder" : "folders"
-      print("\nmacOS blocked \(blocked) \(folders), so there may be more.")
+      let blocked = countText(result.blockedLocations.count, "folder")
+      print("\nmacOS blocked \(blocked), so there may be more.")
       print("Give your terminal Full Disk Access in System Settings > Privacy & Security.")
       print("Use --json to see which folders were blocked.")
     }
   }
 
   private func printLeftover(_ leftover: Leftover) {
-    var notes = [leftover.match.reason.text]
-    if !leftover.match.sharedWith.isEmpty {
-      notes.append("also used by \(leftover.match.sharedWith.joined(separator: ", "))")
-    }
-    if leftover.mayContainUserFiles { notes.append("may contain your files") }
-    printRow(size: leftover.size, url: leftover.url, note: notes.joined(separator: "; "))
+    let warning = leftover.mayContainUserFiles ? "; may contain your files" : ""
+    printRow(size: leftover.size, url: leftover.url, note: leftover.match.text + warning)
   }
 
   private func printRow(size: DiskSize, url: URL, note: String) {
-    let label = format(size)
+    let label = size.text
     let padding = String(repeating: " ", count: max(0, 10 - label.count))
-    print("\(padding)\(label)  \(shorten(url))")
+    print("\(padding)\(label)  \(url.shortPath)")
     print("            \(note)")
   }
 }
