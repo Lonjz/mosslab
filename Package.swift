@@ -5,7 +5,8 @@ let package = Package(
   name: "mosslab",
   platforms: [.macOS(.v14)],
   products: [
-    .executable(name: "mosslab", targets: ["mosslab"])
+    .executable(name: "mosslab", targets: ["mosslab"]),
+    .executable(name: "MosslabApp", targets: ["MosslabApp"]),
   ],
   dependencies: [
     .package(url: "https://github.com/apple/swift-argument-parser", from: "1.5.0")
@@ -19,6 +20,7 @@ let package = Package(
         .product(name: "ArgumentParser", package: "swift-argument-parser"),
       ]
     ),
+    .executableTarget(name: "MosslabApp", dependencies: ["MosslabCore"]),
     .testTarget(name: "MosslabCoreTests", dependencies: ["MosslabCore"]),
   ]
 )
