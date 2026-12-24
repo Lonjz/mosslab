@@ -73,7 +73,11 @@ final class Sandbox {
   }
 
   func paths(_ leftovers: [Leftover]) -> Set<String> {
+    paths(leftovers.map(\.url))
+  }
+
+  func paths(_ urls: [URL]) -> Set<String> {
     let prefix = "\(root.lastPathComponent)/"
-    return Set(leftovers.compactMap { $0.url.path.components(separatedBy: prefix).last })
+    return Set(urls.compactMap { $0.path.components(separatedBy: prefix).last })
   }
 }
