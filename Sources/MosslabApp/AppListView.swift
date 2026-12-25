@@ -68,7 +68,7 @@ struct AppListView: View {
     }
     .listStyle(.plain)
     .scrollContentBackground(.hidden)
-    .overlay(alignment: .bottom) {
+    .safeAreaInset(edge: .bottom, spacing: 0) {
       LinearGradient(
         colors: [palette.sidebar.opacity(0), palette.sidebar],
         startPoint: .top,
