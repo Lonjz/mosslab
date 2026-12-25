@@ -15,12 +15,12 @@ public enum MatchReason: Sendable, Hashable {
 
   public var text: String {
     switch self {
-    case .bundleID: "matches the bundle ID"
-    case .bundleIDPrefix: "starts with the bundle ID"
-    case .helperID: "belongs to a helper inside the app"
-    case .appGroup: "group container listed in the app's signature"
-    case .launchProgram: "starts a program inside the app"
-    case .name: "has the same name as the app"
+    case .bundleID: "same bundle ID"
+    case .bundleIDPrefix: "starts with bundle ID"
+    case .helperID: "app helper"
+    case .appGroup: "app group"
+    case .launchProgram: "background agent"
+    case .name: "same name"
     }
   }
 }

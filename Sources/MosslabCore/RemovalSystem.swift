@@ -81,7 +81,7 @@ public struct RemovalSystem: Sendable {
   private static func finderMessage(for error: String) -> String {
     if error.contains("-128") { return "cancelled at the password prompt" }
     if error.contains("-1743") {
-      return "needs permission to control Finder, in Privacy & Security > Automation"
+      return "needs Finder access in Privacy & Security > Automation"
     }
     return error.trimmingCharacters(in: .whitespacesAndNewlines)
   }

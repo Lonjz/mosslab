@@ -17,7 +17,7 @@ extension URL {
 extension Match {
   public var text: String {
     guard !sharedWith.isEmpty else { return reason.text }
-    return "\(reason.text); also used by \(sharedWith.joined(separator: ", "))"
+    return "\(reason.text) · shared with \(sharedWith.formatted(.list(type: .and)))"
   }
 }
 

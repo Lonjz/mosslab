@@ -8,11 +8,11 @@ public enum RemovalError: Error, Equatable, CustomStringConvertible {
   public var description: String {
     switch self {
     case .appleApp(let name):
-      "\(name) is made by Apple, so mosslab leaves it alone."
+      "\(name) is made by Apple and can't be removed."
     case .insideAnotherApp(let name):
-      "\(name) is part of another app, so it can't be removed on its own."
+      "\(name) is part of another app and can't be removed alone."
     case .stillRunning(let name):
-      "\(name) is still running. Save your work, quit it and try again. Nothing was removed."
+      "\(name) is still open so nothing was removed. Quit it and try again."
     }
   }
 }

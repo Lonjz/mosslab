@@ -22,7 +22,7 @@ func findApp(_ query: String, in apps: [InstalledApp]) throws -> InstalledApp {
   switch AppFinder.standard.lookUp(query, in: apps) {
   case .found(let app):
     guard !app.isApple else {
-      throw LookupError("\(app.name) is made by Apple, so mosslab leaves it alone.")
+      throw LookupError("\(app.name) is made by Apple and can't be removed.")
     }
     return app
   case .ambiguous(let matches):

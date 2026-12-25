@@ -17,7 +17,7 @@ struct ResultsView: View {
         LazyVStack(alignment: .leading, spacing: 2) {
           FileRow(
             url: result.app.url,
-            note: "the app itself",
+            note: "app",
             size: result.appSize,
             mayContainUserFiles: false,
             isTicked: .constant(true),
@@ -29,7 +29,7 @@ struct ResultsView: View {
           if !result.possible.isEmpty {
             VStack(alignment: .leading, spacing: 2) {
               Text("Possible matches").font(.headline)
-              Text("These might belong to something else. Tick only the ones you recognize.")
+              Text("These might belong to other apps")
                 .foregroundStyle(palette.secondary)
             }
             .padding(.top, 20)
@@ -49,7 +49,7 @@ struct ResultsView: View {
     ) {
       Button("Move \(count) to Trash", role: .destructive) { Task { await model.remove() } }
     } message: {
-      Text("\(result.app.name) will quit if it's open. You can get files back from the Trash.")
+      Text("\(result.app.name) will quit if open. You can restore files from the Trash.")
     }
   }
 
@@ -75,12 +75,12 @@ struct ResultsView: View {
     HStack(spacing: 12) {
       Image(systemName: "lock.fill").foregroundStyle(palette.warning)
       Text(
-        "macOS blocked \(countText(result.blockedLocations.count, "folder")), so there may be more. "
-          + "Allow Full Disk Access, then reopen mosslab."
+        "macOS hid \(countText(result.blockedLocations.count, "folder")). "
+          + "Allow Full Disk Access and reopen mosslab."
       )
       .fixedSize(horizontal: false, vertical: true)
       Spacer(minLength: 0)
-      Button("Open Settings") { SystemPlaces.openFullDiskAccess() }
+      Button("Open System Settings") { SystemPlaces.openFullDiskAccess() }
     }
     .padding(12)
     .background(palette.raised, in: .rect(cornerRadius: 10))
@@ -90,7 +90,7 @@ struct ResultsView: View {
 
   private var footer: some View {
     HStack {
-      Text("\(count), \(selectedSize.text)")
+      Text("\(count) · \(selectedSize.text)")
         .monospacedDigit()
         .foregroundStyle(palette.secondary)
       Spacer()
@@ -142,7 +142,7 @@ private struct FileRow: View {
           .foregroundStyle(palette.text)
           .lineLimit(1)
           .truncationMode(.middle)
-        Text("\(url.deletingLastPathComponent().shortPath), \(note)")
+        Text("\(url.deletingLastPathComponent().shortPath) · \(note)")
           .font(.callout)
           .foregroundStyle(palette.secondary)
           .fixedSize(horizontal: false, vertical: true)

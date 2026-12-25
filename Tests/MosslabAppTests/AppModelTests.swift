@@ -76,7 +76,7 @@ struct AppModelTests {
       Issue.record("expected results")
       return
     }
-    #expect(model.alert?.contains("still running") == true)
+    #expect(model.alert?.contains("still open") == true)
     #expect(model.growth == before)
   }
 

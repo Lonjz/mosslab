@@ -25,7 +25,7 @@ struct FinishedView: View {
           }
           if !report.leftBehind.isEmpty {
             section("Appeared after the scan") {
-              ForEach(report.leftBehind, id: \.self) { file($0, note: "Check this one yourself") }
+              ForEach(report.leftBehind, id: \.self) { file($0, note: "Not removed") }
             }
           }
           HStack(spacing: 12) {
@@ -52,7 +52,7 @@ struct FinishedView: View {
   }
 
   private var summary: String {
-    guard outcome.removedApp else { return "Its other files were left alone." }
+    guard outcome.removedApp else { return "Nothing was moved." }
     let moved = "Moved \(countText(report.removed.count)) (\(outcome.size.text)) to the Trash."
     let hasDaemon = report.removed.contains { $0.path.hasPrefix("/Library/LaunchDaemons/") }
     return hasDaemon ? "\(moved) A background service may run until you restart." : moved

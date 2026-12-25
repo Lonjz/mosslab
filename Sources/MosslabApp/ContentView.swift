@@ -63,7 +63,7 @@ struct WelcomeView: View {
       Spacer()
       Text(isDropTarget ? "Let go to scan it" : "Pick an app to uninstall")
         .font(.system(size: 26, weight: .medium, design: .serif))
-      Text("Choose one from the list, or drop it here. You'll see every file before it goes.")
+      Text("Choose from the list or drop one here")
         .foregroundStyle(palette.secondary)
         .multilineTextAlignment(.center)
         .frame(maxWidth: 340)

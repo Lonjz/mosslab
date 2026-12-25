@@ -70,27 +70,26 @@ struct ScanPrinter {
 
   func printAll() {
     print("\(result.app.name)  \(result.app.bundleID)\n")
-    printRow(size: result.appSize, url: result.app.url, note: "the app itself")
+    printRow(size: result.appSize, url: result.app.url, note: "app")
     result.strong.forEach(printLeftover)
 
     if !result.possible.isEmpty {
-      print("\nPossible matches, check these yourself:\n")
+      print("\nPossible matches that might belong to other apps:\n")
       result.possible.forEach(printLeftover)
     }
 
     let total = result.strong.reduce(result.appSize) { $0 + $1.size }
-    print("\n\(countText(result.strong.count + 1)), \(total.text)")
+    print("\n\(countText(result.strong.count + 1)) · \(total.text)")
 
     if !result.blockedLocations.isEmpty {
       let blocked = countText(result.blockedLocations.count, "folder")
-      print("\nmacOS blocked \(blocked), so there may be more.")
-      print("Give your terminal Full Disk Access in System Settings > Privacy & Security.")
-      print("Use --json to see which folders were blocked.")
+      print("\nmacOS hid \(blocked). Allow Full Disk Access for your terminal to see more.")
+      print("Use --json to list them.")
     }
   }
 
   private func printLeftover(_ leftover: Leftover) {
-    let warning = leftover.mayContainUserFiles ? "; may contain your files" : ""
+    let warning = leftover.mayContainUserFiles ? " · may contain your files" : ""
     printRow(size: leftover.size, url: leftover.url, note: leftover.match.text + warning)
   }
 

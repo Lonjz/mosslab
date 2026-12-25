@@ -11,7 +11,7 @@ struct RemoveCommand: ParsableCommand {
   @Argument(help: "App name, path or bundle ID.")
   var app: String
 
-  @Flag(help: "Also remove possible matches, except files shared with other apps.")
+  @Flag(help: "Also remove possible matches not shared with other apps.")
   var includePossible = false
 
   @Flag(help: "Skip the confirmation question.")
@@ -49,14 +49,14 @@ struct RemoveCommand: ParsableCommand {
       for failure in report.failed { print("  \(failure.url.shortPath)\n    \(failure.message)") }
     }
     if !report.untouched.isEmpty {
-      print("\nThe app is still there, so its other files were left alone.")
+      print("\nThe app is still there. Nothing was moved.")
     }
     if !report.leftBehind.isEmpty {
-      print("\nThese appeared after the scan. Check them yourself:")
+      print("\nAppeared after the scan and not removed:")
       for url in report.leftBehind { print("  \(url.shortPath)") }
     }
     if report.removed.contains(where: { $0.path.hasPrefix("/Library/LaunchDaemons/") }) {
-      print("\nA background service may keep running until you restart your Mac.")
+      print("\nA background service may run until you restart.")
     }
   }
 }
