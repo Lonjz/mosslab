@@ -41,7 +41,7 @@ struct FinishedView: View {
         .padding(.horizontal, 32)
         .padding(.top, 24)
       }
-      MossView(growth: growth, palette: palette, seed: 23)
+      MossView(growth: growth, palette: palette, origin: MossView.sidebar.width)
         .frame(height: 190)
     }
     .ignoresSafeArea(edges: .bottom)

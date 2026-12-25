@@ -1,9 +1,12 @@
 import SwiftUI
 
 struct MossView: View, Animatable {
+  static let sidebar = CGSize(width: 250, height: 96)
+  static let seed: UInt64 = 7
+
   nonisolated var growth: Double
   let palette: Palette
-  var seed: UInt64 = 7
+  var origin = 0.0
 
   nonisolated var animatableData: Double {
     get { growth }
@@ -13,7 +16,7 @@ struct MossView: View, Animatable {
   var body: some View {
     Canvas { context, size in
       for (layer, color) in palette.mossLayers.enumerated() {
-        var random = SeededRandom(state: seed &+ UInt64(layer) &* 101)
+        var random = SeededRandom(state: Self.seed &+ UInt64(layer) &* 101 &+ UInt64(origin))
         drawStalks(in: &context, size: size, layer: layer, random: &random)
         drawMound(in: &context, size: size, layer: layer, color: color, random: &random)
       }
@@ -22,10 +25,18 @@ struct MossView: View, Animatable {
   }
 
   private func ridge(at x: Double, size: CGSize, layer: Int) -> Double {
-    let phase = Double(seed % 13) + Double(layer) * 2.1
-    let wave = 0.62 + 0.22 * sin(x / 47 + phase) + 0.12 * sin(x / 19 + phase * 1.7)
+    let position = origin + x
+    let phase = Double(Self.seed) + Double(layer) * 2.1
+    let wave = 0.62 + 0.22 * sin(position / 47 + phase) + 0.12 * sin(position / 19 + phase * 1.7)
     let depth = 1 - Double(layer) * 0.24
-    return size.height * (1 - wave * depth * (0.3 + 0.6 * growth))
+    let hills = hillHeight(at: position, tallest: size.height)
+    return size.height - hills * wave * depth * (0.3 + 0.6 * growth)
+  }
+
+  private func hillHeight(at position: Double, tallest: Double) -> Double {
+    let progress = min(1, max(0, (position - Self.sidebar.width) / 260))
+    let eased = progress * progress * (3 - 2 * progress)
+    return Self.sidebar.height + (tallest - Self.sidebar.height) * eased
   }
 
   private func drawMound(

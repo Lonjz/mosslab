@@ -16,7 +16,7 @@ struct ContentView: View {
   var body: some View {
     HStack(spacing: 0) {
       AppListView(model: model, palette: palette)
-        .frame(width: 250)
+        .frame(width: MossView.sidebar.width)
       detail
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(palette.background)
@@ -68,7 +68,7 @@ struct WelcomeView: View {
         .multilineTextAlignment(.center)
         .frame(maxWidth: 340)
       Spacer()
-      MossView(growth: growth, palette: palette, seed: 23)
+      MossView(growth: growth, palette: palette, origin: MossView.sidebar.width)
         .frame(height: 190)
     }
     .ignoresSafeArea(edges: .bottom)

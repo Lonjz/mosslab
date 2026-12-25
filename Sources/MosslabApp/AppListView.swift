@@ -22,7 +22,7 @@ struct AppListView: View {
       header
       list
       MossView(growth: model.growth, palette: palette)
-        .frame(height: 96)
+        .frame(height: MossView.sidebar.height)
     }
     .background(palette.sidebar)
     .ignoresSafeArea(edges: .bottom)
