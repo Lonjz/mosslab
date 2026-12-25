@@ -22,5 +22,6 @@ let package = Package(
     ),
     .executableTarget(name: "MosslabApp", dependencies: ["MosslabCore"]),
     .testTarget(name: "MosslabCoreTests", dependencies: ["MosslabCore"]),
+    .testTarget(name: "MosslabAppTests", dependencies: ["MosslabApp", "MosslabCore"]),
   ]
 )
