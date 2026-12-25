@@ -13,7 +13,7 @@ public struct Receipt: Codable, Sendable {
 }
 
 public struct ReceiptStore: Sendable {
-  private let directory: URL
+  public let directory: URL
 
   public static let standard = ReceiptStore(
     directory: FileManager.default.homeDirectoryForCurrentUser
@@ -22,6 +22,11 @@ public struct ReceiptStore: Sendable {
 
   public init(directory: URL) {
     self.directory = directory
+  }
+
+  public var count: Int {
+    let files = try? FileManager.default.contentsOfDirectory(atPath: directory.path)
+    return files?.filter { $0.hasSuffix(".json") }.count ?? 0
   }
 
   func url(for receipt: Receipt) -> URL {

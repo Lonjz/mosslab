@@ -53,6 +53,11 @@ struct AppListView: View {
       .fixedSize()
       .help("Appearance")
       .accessibilityLabel("Appearance")
+
+      SettingsLink { Image(systemName: "gearshape") }
+        .buttonStyle(.plain)
+        .help("Settings")
+        .accessibilityLabel("Settings")
     }
     .padding(.horizontal, 12)
     .padding(.vertical, 10)

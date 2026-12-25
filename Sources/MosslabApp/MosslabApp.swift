@@ -4,6 +4,7 @@ import SwiftUI
 struct MosslabApp: App {
   @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
   @StateObject private var model = AppModel()
+  @StateObject private var settings = SettingsModel()
 
   var body: some Scene {
     Window("mosslab", id: "main") {
@@ -17,6 +18,10 @@ struct MosslabApp: App {
         Button("Reload Apps") { Task { await model.reload() } }
           .keyboardShortcut("r")
       }
+    }
+
+    Settings {
+      SettingsView(model: settings)
     }
   }
 }

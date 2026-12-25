@@ -45,6 +45,7 @@ struct RemoverTests {
 
     #expect(receipt.bundleID == "com.example.tool")
     #expect(receipt.items.count == 3)
+    #expect(ReceiptStore(directory: receipts).count == 1)
     #expect(
       receipt.items.allSatisfy { FileManager.default.fileExists(atPath: $0.trashed ?? "") })
   }

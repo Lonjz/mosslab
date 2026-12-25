@@ -81,8 +81,20 @@ enum SystemPlaces {
     )
   }
 
+  static func openRecords() {
+    NSWorkspace.shared.open(ReceiptStore.standard.directory)
+  }
+
   static func openFullDiskAccess() {
-    let pane = "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
+    openPrivacy("Privacy_AllFiles")
+  }
+
+  static func openAutomation() {
+    openPrivacy("Privacy_Automation")
+  }
+
+  private static func openPrivacy(_ section: String) {
+    let pane = "x-apple.systempreferences:com.apple.preference.security?\(section)"
     guard let url = URL(string: pane) else { return }
     NSWorkspace.shared.open(url)
   }
